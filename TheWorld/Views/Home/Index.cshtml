@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="jumbotron">
+    <h1>The World</h1>
+    <p class="lead">Plan your trips around the world and keep track of where you've been!</p>
+    <p>
+        <a asp-controller="App" asp-action="Index" class="btn btn-primary btn-lg">View My Trips &raquo;</a>
+    </p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>Plan</h2>
+        <p>
+            Create your travel plans and add stops to your trips. Keep everything organized in one place.
+        </p>
+        <p><a class="btn btn-default" asp-controller="App" asp-action="Index">My Trips &raquo;</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>Track</h2>
+        <p>Track where you've been with detailed stop information including coordinates and arrival dates.</p>
+        <p><a class="btn btn-default" asp-controller="Home" asp-action="About">Learn more &raquo;</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>Share</h2>
+        <p>Have questions or want to share your experiences? Get in touch with us through the contact page.</p>
+        <p><a class="btn btn-default" asp-controller="Home" asp-action="Contact">Contact &raquo;</a></p>
+    </div>
+</div>

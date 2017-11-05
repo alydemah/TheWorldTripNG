@@ -1,0 +1,142 @@
+@model IEnumerable<TheWorld.Models.Trip>
+@{
+    ViewData["Title"] = "My Trips";
+}
+
+<div ng-app="app-trips">
+    <div ng-controller="tripsController as vm">
+        <h2>My Trips</h2>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Add New Trip</h3>
+                    </div>
+                    <div class="panel-body">
+                        <form name="newTripForm" ng-submit="vm.addTrip()">
+                            <div class="form-group">
+                                <label for="tripname">Trip Name</label>
+                                <input type="text" id="tripname" class="form-control"
+                                       ng-model="vm.newTrip.name" required />
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Add" class="btn btn-success"
+                                       ng-disabled="newTripForm.$invalid"/>
+                            </div>
+                            <div class="alert alert-danger" ng-show="vm.errorMessage">
+                                {{ vm.errorMessage }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="alert alert-info" ng-show="vm.isBusy">
+                    Loading...
+                </div>
+
+                <div ng-show="!vm.isBusy">
+                    <div class="panel panel-default" ng-show="vm.trips.length == 0">
+                        <div class="panel-body">
+                            <p>No trips found. Create one to get started!</p>
+                        </div>
+                    </div>
+
+                    <table class="table table-striped table-hover" ng-show="vm.trips.length > 0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Created</th>
+                                <th># Stops</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="trip in vm.trips">
+                                <td>
+                                    <a href="#" ng-click="vm.showStops(trip)">{{ trip.name }}</a>
+                                </td>
+                                <td>{{ trip.dateCreated | date: 'MM/dd/yyyy' }}</td>
+                                <td>{{ trip.stops.length }}</td>
+                                <td>
+                                    <a href="#" ng-click="vm.showStops(trip)" class="btn btn-xs btn-info">
+                                        View Stops
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Stops section for selected trip -->
+                <div ng-show="vm.currentTrip">
+                    <hr />
+                    <h3>Stops for: {{ vm.currentTrip.name }}</h3>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-condensed" ng-show="vm.currentTrip.stops.length > 0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Arrival</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="stop in vm.currentTrip.stops | orderBy: 'order'">
+                                        <td>{{ stop.order + 1 }}</td>
+                                        <td>{{ stop.name }}</td>
+                                        <td>{{ stop.arrival | date: 'MM/dd/yyyy' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p ng-show="vm.currentTrip.stops.length == 0">
+                                <em>No stops for this trip yet.</em>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">Add Stop</div>
+                                <div class="panel-body">
+                                    <form name="newStopForm" ng-submit="vm.addStop()">
+                                        <div class="form-group">
+                                            <label>Stop Name</label>
+                                            <input type="text" class="form-control"
+                                                   ng-model="vm.newStop.name" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Latitude</label>
+                                            <input type="number" class="form-control" step="any"
+                                                   ng-model="vm.newStop.latitude" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Longitude</label>
+                                            <input type="number" class="form-control" step="any"
+                                                   ng-model="vm.newStop.longitude" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Arrival Date</label>
+                                            <input type="date" class="form-control"
+                                                   ng-model="vm.newStop.arrival" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="submit" value="Add Stop" class="btn btn-success btn-sm"
+                                                   ng-disabled="newStopForm.$invalid"/>
+                                        </div>
+                                        <div class="alert alert-danger" ng-show="vm.stopErrorMessage">
+                                            {{ vm.stopErrorMessage }}
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
